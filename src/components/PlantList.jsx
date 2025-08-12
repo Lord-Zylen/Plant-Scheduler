@@ -4,6 +4,8 @@ import React from 'react'
 export default function PlantList({ plants, onDelete, onEdit }) {
   return (
     <div className="mt-8 w-full max-w-md">
+      <section className="bg-white p-6 rounded-2xl shadow-lg border-2 border-green-200 w-full max-w-md mx-auto">
+      <h1 className="text-2xl font-semibold text-green-700 mb-6">Plant Lists</h1>
       {/* If there are no plants, show a message */}
       {plants.length === 0 ? (
         <p className="text-center text-green-700">No plants added yet.</p>
@@ -47,6 +49,7 @@ export default function PlantList({ plants, onDelete, onEdit }) {
           ))}
         </ul>
       )}
+      </section>
     </div>
   )
 }

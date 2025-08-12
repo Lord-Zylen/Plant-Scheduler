@@ -2,6 +2,11 @@ import React, { useState } from 'react'
 import PlantForm from './components/PlantForm'
 import PlantList from './components/PlantList'
 import Edit from './components/Edit'
+import CalendarView from './components/CalendarView'
+import CarePatternView from './components/CarePatternView'
+import TasksBarChart from './components/TasksBarChart'
+
+
 
 export default function App() {
   // State to store all plants
@@ -42,8 +47,17 @@ export default function App() {
     setEditingPlant(null)
   }
 
+  const dummyTaskCounts = [
+  { plantName: 'Fern', watering: 5, feeding: 2, sunlight: 3 },
+  { plantName: 'Aloe Vera', watering: 3, feeding: 1, sunlight: 4 },
+  { plantName: 'Cactus', watering: 1, feeding: 0, sunlight: 6 },
+]
+
+
+
+
   return (
-    <div className="min-h-screen bg-green-50 p-6">
+    <div className="min-h-screen bg-green-50 p-6 ">
       <h1 className="text-3xl font-bold text-center text-green-700 mb-8">
         🌿 Plant Care Scheduler
       </h1>
@@ -51,24 +65,40 @@ export default function App() {
           Keep track of your plant's daily needs.
         </p>
 
-      {/* Form to add new plant */}
-      <PlantForm onAddPlant={handleAddPlant} />
+      
+      <div className="flex flex-col md:flex-row max-w-4xl mx-auto gap-6">
+        {/* Form to add new plant */}
+        <PlantForm onAddPlant={handleAddPlant} />
 
-      {/* List of plants */}
-      <PlantList
-        plants={plants}
-        onDelete={handleDeletePlant}
-        onEdit={handleEditPlant}
-      />
-
-      {/* Edit form modal */}
-      {editingPlant && (
-        <Edit
-          plant={editingPlant}
-          onClose={handleCloseEdit}
-          onUpdate={handleUpdatePlant}
+        {/* List of plants */}
+        <PlantList
+          plants={plants}
+          onDelete={handleDeletePlant}
+          onEdit={handleEditPlant}
         />
-      )}
+      </div>
+      <div className="flex flex-col md:flex-row max-w-4xl mx-auto gap-6">
+        {/* Calendar View  */}
+        <CalendarView plants={plants} />
+
+        {/* Care Pattern View Modal */}
+        <CarePatternView plants={plants} />
+
+      </div>
+        {/* Bar Chart forvTasks */}
+        <TasksBarChart taskCounts={dummyTaskCounts} />
+
+
+      
+        {/* Edit form modal */}
+        {editingPlant && (
+          <Edit
+            plant={editingPlant}
+            onClose={handleCloseEdit}
+            onUpdate={handleUpdatePlant}
+          />
+        )}
+      
     </div>
   )
 }
