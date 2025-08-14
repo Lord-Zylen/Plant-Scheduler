@@ -1,105 +1,98 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import CustomSelect from './CustomSelect';
+import { usePlants } from './PlantContext';
+import { Leaf, Plus } from 'lucide-react';
 
-export default function PlantForm({ onAddPlant }) {
-  // State for the plant name and care schedule
-  const [plantName, setPlantName] = useState('')
-  const [watering, setWatering] = useState('')
-  const [sunlight, setSunlight] = useState('')
-  const [feeding, setFeeding] = useState('')
+const PlantForm = () => {
+  const navigate = useNavigate();
+  const { addPlant } = usePlants();
+  const [formData, setFormData] = useState({
+    name: '',
+    wateringSchedule: '',
+    sunlightRequirement: '',
+    feedingSchedule: '',
+  });
 
-  // Handle form submission
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prevData) => ({ ...prevData, [name]: value }));
+  };
+
+  const handleSelectChange = (name, value) => {
+    setFormData((prevData) => ({ ...prevData, [name]: value }));
+  };
+
   const handleSubmit = (e) => {
-    e.preventDefault()
-
-    // Create a new plant object with separate care schedules
-    const newPlant = {
-      name: plantName,
-      watering: watering,
-      sunlight: sunlight,
-      feeding: feeding
-    }
-
-    // Pass the new plant to parent
-    onAddPlant(newPlant)
-
-    // Reset input fields after adding
-    setPlantName('')
-    setWatering('')
-    setSunlight('')
-    setFeeding('')
-  }
+    e.preventDefault();
+    addPlant(formData);
+    navigate('/plant-list');
+  };
 
   return (
-    <div className="container mx-auto px-4 w-full">
-      <section className="bg-white p-6 rounded-2xl shadow-lg border-2 border-green-200 w-full max-w-md mx-auto">
-        <h1 className="text-2xl font-semibold text-green-700 mb-6">
-          Add a New Plant
-        </h1>
-
-        {/* Form to add plant details */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          
-          {/* Plant Name */}
-          <div>
-            <label className="block mb-1">Plant Name</label>
+    <div className="max-w-xl mx-auto border bg-card text-foreground rounded-lg shadow-lg">
+      <div className="flex flex-col space-y-1.5 p-6 border-b">
+        <h3 className="text-2xl font-semibold leading-none tracking-tight">Add a New Plant</h3>
+        <p className="text-sm text-muted-foreground">
+          Fill out the details to start tracking your plant's care.
+        </p>
+      </div>
+      <div className="p-6">
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="space-y-2">
+            <label htmlFor="name" className="text-sm font-medium leading-none">Plant Name</label>
             <input
-              value={plantName}
-              onChange={(e) => setPlantName(e.target.value)}
-              type="text"
-              placeholder="Enter Plant Name..."
+              id="name"
+              name="name"
+              value={formData.name}
+              onChange={handleInputChange}
+              className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
               required
-              className="w-full px-4 py-2 border border-green-300 rounded"
             />
           </div>
-
-          {/* Watering Schedule */}
-          <div>
-            <label className="block mb-1">Watering Schedule</label>
-            <input
-              value={watering}
-              onChange={(e) => setWatering(e.target.value)}
-              type="text"
-              placeholder="e.g., Every 3 days"
-              required
-              className="w-full px-4 py-2 border border-green-300 rounded"
-            />
+          <CustomSelect
+            label="Watering Schedule"
+            value={formData.wateringSchedule}
+            onValueChange={(value) => handleSelectChange('wateringSchedule', value)}
+            options={[
+              { value: 'daily', label: 'Daily' },
+              { value: 'bi-weekly', label: 'Bi-weekly' },
+              { value: 'weekly', label: 'Weekly' },
+            ]}
+            placeholder="Select a watering schedule"
+          />
+          <CustomSelect
+            label="Sunlight Requirement"
+            value={formData.sunlightRequirement}
+            onValueChange={(value) => handleSelectChange('sunlightRequirement', value)}
+            options={[
+              { value: 'full-sun', label: 'Full Sun' },
+              { value: 'partial-sun', label: 'Partial Sun' },
+              { value: 'shade', label: 'Shade' },
+            ]}
+            placeholder="Select a sunlight requirement"
+          />
+          <CustomSelect
+            label="Feeding Schedule"
+            value={formData.feedingSchedule}
+            onValueChange={(value) => handleSelectChange('feedingSchedule', value)}
+            options={[
+              { value: 'bi-weekly', label: 'Bi-weekly' },
+              { value: 'monthly', label: 'Monthly' },
+              { value: 'quarterly', label: 'Quarterly' },
+            ]}
+            placeholder="Select a feeding schedule"
+          />
+          <div className="flex gap-4">
+            <button type="submit" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-9 px-4 py-2 bg-plant-green text-primary-foreground hover:bg-green-700">Add Plant</button>
+            <Link to="/plant-list">
+              <button type="button" className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-9 px-4 py-2 border border-input bg-transparent shadow-sm hover:bg-accent hover:text-accent-foreground">Cancel</button>
+            </Link>
           </div>
-
-          {/* Sunlight Needs */}
-          <div>
-            <label className="block mb-1">Sunlight Needs</label>
-            <input
-              value={sunlight}
-              onChange={(e) => setSunlight(e.target.value)}
-              type="text"
-              placeholder="e.g., 6 hours daily"
-              required
-              className="w-full px-4 py-2 border border-green-300 rounded"
-            />
-          </div>
-
-          {/* Feeding Schedule */}
-          <div>
-            <label className="block mb-1">Feeding Schedule</label>
-            <input
-              value={feeding}
-              onChange={(e) => setFeeding(e.target.value)}
-              type="text"
-              placeholder="e.g., Once a month"
-              required
-              className="w-full px-4 py-2 border border-green-300 rounded"
-            />
-          </div>
-
-          {/* Submit Button */}
-          <button
-            type="submit"
-            className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
-          >
-            Add Plant
-          </button>
         </form>
-      </section>
+      </div>
     </div>
-  )
-}
+  );
+};
+
+export default PlantForm;
