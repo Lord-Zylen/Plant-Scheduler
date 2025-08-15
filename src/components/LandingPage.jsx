@@ -1,13 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Leaf, Calendar, BarChart3, Heart } from 'lucide-react';
+import heroImage from "../assets/hero-plants.jpg"
 
 const LandingPage = () => {
   // Use a placeholder image since local file paths cannot be accessed
-  const heroImage = "https://placehold.co/1200x600/bbf7d0/15803d?text=Happy+Plants";
+  
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-green-100 text-foreground">
+    <div className="min-h-screen bg-gradient-to-br from-green-300 to-green-400 text-foreground">
       <div className="container mx-auto px-4 py-16">
         <div className="text-center mb-16">
           <div className="flex justify-center items-center gap-3 mb-6">
@@ -24,7 +25,7 @@ const LandingPage = () => {
             <img
               src={heroImage}
               alt="Beautiful plants in modern pots"
-              className="w-full h-auto rounded-xl shadow-lg border-2 border-green-200"
+              className="w-400 h-200 rounded-xl shadow-lg border-2 border-green-200"
             />
             <div className="absolute inset-0 bg-black/20 rounded-xl" />
             <Link to="/dashboard">
@@ -36,7 +37,7 @@ const LandingPage = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
           <div className="rounded-lg border bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-shadow duration-300">
-            <div className="p-6 text-center">
+            <div className="p-6 text-center bg-green-200 rounded-lg shadow-2xl">
               <div className="bg-green-600/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Calendar className="h-8 w-8 text-green-600" />
               </div>
@@ -49,7 +50,7 @@ const LandingPage = () => {
             </div>
           </div>
           <div className="rounded-lg border bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-shadow duration-300">
-            <div className="p-6 text-center">
+            <div className="p-6 text-center bg-green-200 rounded-lg shadow-2xl">
               <div className="bg-green-600/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <BarChart3 className="h-8 w-8 text-green-600" />
               </div>
@@ -62,7 +63,7 @@ const LandingPage = () => {
             </div>
           </div>
           <div className="rounded-lg border bg-card/80 backdrop-blur-sm shadow-lg hover:shadow-xl transition-shadow duration-300">
-            <div className="p-6 text-center">
+            <div className="p-6 text-center bg-green-200 rounded-lg shadow-2xl">
               <div className="bg-green-500/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Heart className="h-8 w-8 text-green-500" />
               </div>

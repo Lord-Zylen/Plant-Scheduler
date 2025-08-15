@@ -13,7 +13,7 @@ const Dashboard = () => {
   const recentPlants = plants.slice(-3).reverse();
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 bg-green-200 rounded-lg p-2 shadow-2xl">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-foreground flex items-center gap-2">
@@ -25,14 +25,14 @@ const Dashboard = () => {
           </p>
         </div>
         <Link to="/plant-form">
-          <button className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-9 px-4 py-2 bg-plant-green hover:bg-green-700">
+          <button className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-9 px-4 py-2 shadow-2xl bg-green-300 hover:bg-green-700">
             <Plus className="h-4 w-4 mr-2" />
             Add New Plant
           </button>
         </Link>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-md transition-shadow">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 ">
+        <div className="rounded-lg border bg-card text-card-foreground  hover:shadow-2xl transition-shadow shadow-2xl">
           <div className="flex flex-row items-center justify-between p-6 pb-2">
             <h3 className="whitespace-nowrap tracking-tight text-sm font-medium">Total Plants</h3>
             <Leaf className="h-4 w-4 text-muted-foreground" />
@@ -42,7 +42,7 @@ const Dashboard = () => {
             <p className="text-xs text-muted-foreground">Your growing collection</p>
           </div>
         </div>
-        <div className="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-md transition-shadow">
+        <div className="rounded-lg border bg-card text-card-foreground shadow-2xl hover:shadow-2xl transition-shadow">
           <div className="flex flex-row items-center justify-between p-6 pb-2">
             <h3 className="whitespace-nowrap tracking-tight text-sm font-medium">Today's Tasks</h3>
             <Calendar className="h-4 w-4 text-muted-foreground" />
@@ -52,7 +52,7 @@ const Dashboard = () => {
             <p className="text-xs text-muted-foreground">Water, feed, and check on your plants</p>
           </div>
         </div>
-        <div className="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-md transition-shadow">
+        <div className="rounded-lg border bg-card text-card-foreground shadow-2xl hover:shadow-2xl transition-shadow">
           <div className="flex flex-row items-center justify-between p-6 pb-2">
             <h3 className="whitespace-nowrap tracking-tight text-sm font-medium">Completed Tasks</h3>
             <BarChart3 className="h-4 w-4 text-muted-foreground" />

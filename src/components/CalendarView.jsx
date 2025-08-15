@@ -96,7 +96,7 @@ const CalendarView = () => {
         <div
           key={i}
           onClick={() => setSelectedDate(date)}
-          className={`relative h-12 w-full flex items-center justify-center p-2 text-center text-sm font-medium rounded-md cursor-pointer transition-colors ${isSelected ? 'bg-plant-green text-white' : 'hover:bg-muted'}`}
+          className={`relative h-12 w-full flex items-center justify-center p-2 text-center text-sm font-medium rounded-md cursor-pointer transition-colors hover:bg-green-300 ${isSelected ? 'bg-green-700 text-white' : 'hover:bg-muted'}`}
         >
           {i}
           {hasTasks && !isSelected && <span className="absolute bottom-1 right-1 h-2 w-2 rounded-full bg-plant-success" />}
@@ -107,7 +107,7 @@ const CalendarView = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 bg-green-200 rounded-lg p-2 shadow-2xl">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-foreground flex items-center gap-2">

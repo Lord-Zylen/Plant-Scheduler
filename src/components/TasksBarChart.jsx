@@ -32,7 +32,7 @@ const TasksBarChart = () => {
   }));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 bg-green-200 rounded-lg p-2 shadow-2xl">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-foreground flex items-center gap-2">

@@ -29,14 +29,14 @@ const PlantList = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 bg-green-200 rounded-lg p-2 shadow-2xl">
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold text-foreground flex items-center gap-2">
           <Leaf className="h-8 w-8 text-plant-green" />
           My Plants
         </h1>
         <Link to="/plant-form">
-          <button className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-9 px-4 py-2 bg-plant-green hover:bg-green-700">
+          <button className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-9 px-4 py-2 bg-green-300 hover:bg-green-700">
             <Plus className="h-4 w-4 mr-2" />
             Add New Plant
           </button>
@@ -59,7 +59,7 @@ const PlantList = () => {
               {plants.map((plant) => (
                 <div key={plant.id} className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
                   {editingPlantId === plant.id ? (
-                    <div className="flex items-center justify-between w-full gap-4">
+                    <div className="flex items-center justify-between w-full gap-4 ">
                       <input
                         type="text"
                         name="name"
@@ -98,11 +98,11 @@ const PlantList = () => {
                           <Sun className="h-3 w-3 mr-1" />
                           {plant.sunlightRequirement}
                         </span>
-                        <button className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-9 w-9 p-0 bg-transparent text-foreground hover:bg-accent" onClick={() => handleEditClick(plant)}>
-                          <Edit className="h-4 w-4" />
+                        <button className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-9 w-9 p-0 bg-transparent text-foreground hover:bg-accent " onClick={() => handleEditClick(plant)}>
+                          <Edit className="h-4 w-4  hover:shadow-2xl hover:w-6 hover:h-6" />
                         </button>
                         <button className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-9 w-9 p-0 bg-transparent text-foreground hover:bg-accent" onClick={() => deletePlant(plant.id)}>
-                          <Trash className="h-4 w-4 text-red-500" />
+                          <Trash className="h-4 w-4 text-red-500 hover:shadow-2xl hover:w-6 hover:h-6" />
                         </button>
                       </div>
                     </>
